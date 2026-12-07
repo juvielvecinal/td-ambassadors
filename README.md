@@ -4,10 +4,11 @@ Landing page for the Tutorials Dojo Ambassadors program audition (Dec 9 – Dec 
 
 - `public/index.html` – the whole site (no build step). Submissions go through the embedded Google Form.
 - `public/_headers` – security headers.
-- `wrangler.jsonc` – Cloudflare Workers static-assets config.
+- `netlify.toml` – Netlify config (publishes the `public` folder).
+- `wrangler.jsonc` – Cloudflare Workers config (older deploy; can be removed).
 
 ## Deploy
-Cloudflare Workers (static assets), connected to this repo. Build command: empty. Deploy command: `npx wrangler deploy`.
+Netlify, connected to this repo. Settings come from `netlify.toml` (publish directory `public`, no build command).
 Every push to `main` redeploys the site.
 
 ## Before launch
