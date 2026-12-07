@@ -280,7 +280,7 @@
 
   $('check-all').addEventListener('click', function () {
     form.querySelectorAll('input[name="entry.1428639338"]').forEach(function (b) { b.checked = true; });
-    check('rules'); updateProgress(); saveDraft();
+    check('rules'); updateProgress(); saveDraft(); refreshSummary();
   });
 
   $('clear-form').addEventListener('click', function () {
