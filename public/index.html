@@ -24,19 +24,70 @@ a{color:#316CB2}a:hover{color:#0B2A5B}
 .nav a{color:#0B2A5B;text-decoration:none}.nav a:hover{color:#C2441F}.nav a.btn-grad,.nav a.btn-grad:hover{color:#FFFFFF}
 </style>
 <style>
-.card{background:#FFFFFF;border:1px solid #CFDCF0;border-radius:18px;box-shadow:0 6px 24px rgba(11,42,91,.06);padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:32px}
-.card[hidden],[hidden]{display:none!important}
+.card{background:#FFFFFF;border:1px solid #CFDCF0;border-radius:20px;box-shadow:0 10px 40px rgba(11,42,91,.08);padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;gap:36px;min-width:0}
+[hidden]{display:none!important}
+.form-wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.form-wrap>.card{flex:999 1 560px}
+.checklist{flex:1 1 260px;position:sticky;top:120px;background:#0B2A5B;color:#FFFFFF;border-radius:20px;padding:28px}
+.checklist h3{margin:0 0 14px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px}
+.checklist ol{margin:0;padding:0 0 0 20px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.5;color:#DCE6F5}
+.checklist strong{color:#FFFFFF}
+.checklist .deadline{margin:20px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#DCE6F5}
+.checklist .deadline strong{color:#F2CE3C}
+.progress-top{display:flex;justify-content:space-between;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5B6B85;margin-bottom:8px}
+.bar{height:8px;border-radius:999px;background:#E8EEF8;overflow:hidden}
+.bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#316CB2,#C2441F);transition:width .3s ease}
+.summary{border:1.5px solid #B3261E;background:#FDF2F1;border-radius:12px;padding:16px 18px;color:#8C1D18;font-size:15px}
+.summary ul{margin:8px 0 0;padding-left:20px}.summary a{color:#8C1D18;font-weight:600}
+.step{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:22px}
+.step-title{display:flex;align-items:center;gap:12px;padding:0;margin-bottom:20px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px;color:#0B2A5B}
+.num{width:32px;height:32px;border-radius:999px;background:#E8EEF8;color:#316CB2;display:inline-flex;align-items:center;justify-content:center;font-size:15px}
+.step.complete .num{background:linear-gradient(101deg,#316CB2 23%,#C2441F 100%);color:#FFFFFF}
 .lbl{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#0B2A5B;margin-bottom:8px;padding:0}
+.lbl-row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px}
 .hint{font-family:'Open Sans',sans-serif;font-weight:500;color:#5B6B85}
-.inp{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1.5px solid #CFDCF0;border-radius:10px;font:inherit;font-size:16px;color:#0B2A5B;background:#FFFFFF}
-.inp:focus{outline:none;border-color:#316CB2;box-shadow:0 0 0 3px rgba(49,108,178,.18)}
-.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;border:1.5px solid #CFDCF0;border-radius:10px;background:#FFFFFF;cursor:pointer;font-size:15px;line-height:1.45;color:#0B2A5B}
+.help{margin:6px 0 0;font-size:13px;color:#5B6B85}
+.err{margin:6px 0 0;font-size:13px;font-weight:600;color:#B3261E;min-height:0}.err:empty{display:none}
+.inp{width:100%;box-sizing:border-box;min-height:52px;padding:12px 14px;border:1.5px solid #CFDCF0;border-radius:12px;font:inherit;font-size:16px;color:#0B2A5B;background:#FFFFFF;transition:border-color .15s,box-shadow .15s}
+.inp::placeholder{color:#8C99AE}
+.inp:focus{outline:none;border-color:#316CB2;box-shadow:0 0 0 4px rgba(49,108,178,.16)}
+.field.invalid .inp{border-color:#B3261E;background:#FFFBFA}.field.invalid .inp:focus{box-shadow:0 0 0 4px rgba(179,38,30,.14)}
+.field.valid .inp{border-color:#5BA37A}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border:1.5px solid #CFDCF0;border-radius:999px;background:#FFFFFF;font-weight:600;font-size:15px;color:#0B2A5B;transition:all .15s}
+.chip:hover span{border-color:#316CB2}
+.chip input:checked+span{background:#0B2A5B;border-color:#0B2A5B;color:#FFFFFF}
+.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(49,108,178,.3)}
+.field.invalid .chip span{border-color:#E0A39F}
+.stack{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;min-height:48px;box-sizing:border-box;padding:12px 16px;border:1.5px solid #CFDCF0;border-radius:12px;background:#FFFFFF;cursor:pointer;font-size:15px;line-height:1.45;color:#0B2A5B;transition:all .15s}
 .opt:hover{border-color:#316CB2}.opt:has(input:checked){border-color:#C2441F;background:#FFF6F2}
-.opt input{width:18px;height:18px;accent-color:#C2441F;margin:0;flex:none}
+.opt input{width:20px;height:20px;accent-color:#C2441F;margin:1px 0 0;flex:none}
+.field.invalid .opt:not(:has(input:checked)){border-color:#E0A39F}
 .group{border:0;margin:0;padding:0;min-width:0}
-.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.grid-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
-button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:wait}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.link-btn{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:#316CB2;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.link-btn:hover{color:#0B2A5B}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.submit-row{display:flex;flex-direction:column;gap:18px;border-top:1px solid #CFDCF0;padding-top:24px}
+.privacy{margin:0;font-size:13px;line-height:1.6;color:#5B6B85}
+.submit-actions{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+button.btn{border:0;cursor:pointer;gap:10px}button.btn:disabled{opacity:.7;cursor:wait}
+.spinner{display:none;width:16px;height:16px;border-radius:999px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#FFFFFF;animation:spin .8s linear infinite}
+.sending .spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done{align-items:center;text-align:center;gap:18px;flex:999 1 560px}
+.done-icon{width:68px;height:68px;border-radius:999px;background:linear-gradient(101deg,#316CB2 23%,#C2441F 100%);display:flex;align-items:center;justify-content:center}
+.done h3{margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,4vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.04em;color:#0B2A5B}
+.done p{margin:0;font-size:16px}
+.next{list-style:none;margin:4px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;width:100%;text-align:left}
+.next li{border:1px solid #CFDCF0;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.next strong{font-family:'Plus Jakarta Sans',sans-serif;color:#C2441F;font-size:15px}
+.trouble{margin:0;font-size:14px;color:#5B6B85}
+@media (max-width:860px){.checklist{position:static}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:110px}
 @media (max-width:720px){.nav a:not(.btn){display:none}}
@@ -184,78 +235,138 @@ section[id]{scroll-margin-top:110px}
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #CFDCF0; padding-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em"><span style="color: #316CB2">06</span><span style="color: #0B2A5B">APPLY</span></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(38px, 5vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -0.045em; color: #0B2A5B">Submit your <span style="color: #C2441F">audition</span></h2>
-<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6">Post your video first, then fill this in. It takes about 3 minutes.</p>
+<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6">Post your video first, then fill this in. It takes about 3 minutes, and your answers are saved on this device until you submit.</p>
 </div>
+
+<div class="form-wrap">
+<aside class="checklist" aria-label="Before you submit">
+<h3>Before you submit</h3>
+<ol>
+<li>Your video is <strong>30–90 seconds</strong> long</li>
+<li>It's on a <strong>public</strong> account</li>
+<li>You tagged <strong>Tutorials Dojo</strong> and used <strong>[AUDITION HASHTAG]</strong></li>
+<li>Your caption says <strong>“TD Ambassador”</strong></li>
+</ol>
+<p class="deadline">Deadline: <strong>December 28</strong></p>
+</aside>
 
 <form id="audition-form" class="card" action="https://docs.google.com/forms/d/e/1FAIpQLSd7Q-8Pagl3X3TmLDIleE52iNYevr5FVXBVjjEwr9TLoqNuWw/formResponse" method="POST" target="gform-sink">
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
-<legend style="padding: 0; margin-bottom: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; color: #316CB2">01 · ABOUT YOU</legend>
-<div><label class="lbl" for="f-name">Full name</label><input class="inp" id="f-name" name="entry.70167174" type="text" autocomplete="name" required></div>
+<div class="progress" aria-hidden="true"><div class="progress-top"><span id="progress-label">0 of 9 answered</span><span id="progress-pct">0%</span></div><div class="bar"><span id="progress-bar"></span></div></div>
+
+<div id="error-summary" class="summary" role="alert" tabindex="-1" hidden>
+<strong>Please fix <span id="error-count">a few things</span> before submitting:</strong>
+<ul id="error-list"></ul>
+</div>
+
+<fieldset class="step">
+<legend class="step-title"><span class="num">1</span>About you</legend>
+<div class="field" data-field="f-name">
+<label class="lbl" for="f-name">Full name</label>
+<input class="inp" id="f-name" name="entry.70167174" type="text" aria-describedby="f-name-err" autocomplete="name" maxlength="80" required>
+<p class="err" id="f-name-err" aria-live="polite"></p>
+</div>
 <div class="row2">
-<div><label class="lbl" for="f-email">Email address</label><input class="inp" id="f-email" name="entry.630906589" type="email" autocomplete="email" required></div>
-<div><label class="lbl" for="f-phone">Contact number</label><input class="inp" id="f-phone" name="entry.1243040227" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></div>
+<div class="field" data-field="f-email">
+<label class="lbl" for="f-email">Email address</label>
+<input class="inp" id="f-email" name="entry.630906589" type="email" aria-describedby="f-email-err f-email-help" autocomplete="email" inputmode="email" maxlength="120" required>
+<p class="help" id="f-email-help">We’ll send your results here.</p><p class="err" id="f-email-err" aria-live="polite"></p>
 </div>
-<div><label class="lbl" for="f-topic">What certification or topic are you currently studying?</label><input class="inp" id="f-topic" name="entry.335856034" type="text" placeholder="e.g. AWS Cloud Practitioner" required></div>
+<div class="field" data-field="f-phone">
+<label class="lbl" for="f-phone">Mobile number</label>
+<input class="inp" id="f-phone" name="entry.1243040227" type="tel" aria-describedby="f-phone-err f-phone-help" autocomplete="tel" inputmode="tel" maxlength="16" placeholder="0917 123 4567" required>
+<p class="help" id="f-phone-help">Philippine mobile number.</p><p class="err" id="f-phone-err" aria-live="polite"></p>
+</div>
+</div>
+<div class="field" data-field="f-topic">
+<label class="lbl" for="f-topic">What certification or topic are you currently studying?</label>
+<input class="inp" id="f-topic" name="entry.335856034" type="text" aria-describedby="f-topic-err" maxlength="120" placeholder="e.g. AWS Cloud Practitioner" required>
+<p class="err" id="f-topic-err" aria-live="polite"></p>
+</div>
 </fieldset>
 
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
-<legend style="padding: 0; margin-bottom: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; color: #316CB2">02 · YOUR AUDITION</legend>
-<div><label class="lbl" for="f-profile">Social media profile link <span class="hint">(the account where you posted)</span></label><input class="inp" id="f-profile" name="entry.1929493535" type="url" placeholder="https://" required></div>
-<fieldset class="group">
+<fieldset class="step">
+<legend class="step-title"><span class="num">2</span>Your audition</legend>
+<fieldset class="group field" data-field="platform" aria-describedby="platform-err">
 <legend class="lbl">Where did you post your audition?</legend>
-<div class="grid-opts">
-<label class="opt"><input type="radio" name="entry.534403887" value="Facebook" required>Facebook</label>
-<label class="opt"><input type="radio" name="entry.534403887" value="TikTok">TikTok</label>
-<label class="opt"><input type="radio" name="entry.534403887" value="Instagram">Instagram</label>
-<label class="opt"><input type="radio" name="entry.534403887" value="LinkedIn">LinkedIn</label>
-<label class="opt"><input type="radio" name="entry.534403887" value="YouTube">YouTube</label>
-<label class="opt"><input type="radio" name="entry.534403887" value="__other_option__" id="plat-other">Other</label>
+<div class="chips">
+<label class="chip"><input type="radio" name="entry.534403887" value="Facebook" required><span>Facebook</span></label>
+<label class="chip"><input type="radio" name="entry.534403887" value="TikTok"><span>TikTok</span></label>
+<label class="chip"><input type="radio" name="entry.534403887" value="Instagram"><span>Instagram</span></label>
+<label class="chip"><input type="radio" name="entry.534403887" value="LinkedIn"><span>LinkedIn</span></label>
+<label class="chip"><input type="radio" name="entry.534403887" value="YouTube"><span>YouTube</span></label>
+<label class="chip"><input type="radio" name="entry.534403887" value="__other_option__" id="plat-other"><span>Other</span></label>
 </div>
-<div id="plat-other-wrap" hidden style="margin-top: 10px"><label class="lbl" for="f-plat-other">Which platform?</label><input class="inp" id="f-plat-other" name="entry.534403887.other_option_response" type="text"></div>
+<p class="err" id="platform-err" aria-live="polite"></p>
 </fieldset>
-<div><label class="lbl" for="f-video">Link to your audition video</label><input class="inp" id="f-video" name="entry.1781852807" type="url" placeholder="https://" required></div>
+<div id="plat-other-wrap" hidden>
+<div class="field" data-field="f-plat-other">
+<label class="lbl" for="f-plat-other">Which platform?</label>
+<input class="inp" id="f-plat-other" name="entry.534403887.other_option_response" type="text" aria-describedby="f-plat-other-err" maxlength="40">
+<p class="err" id="f-plat-other-err" aria-live="polite"></p>
+</div>
+</div>
+<div class="field" data-field="f-video">
+<label class="lbl" for="f-video">Link to your audition video</label>
+<input class="inp" id="f-video" name="entry.1781852807" type="url" aria-describedby="f-video-err f-video-help" inputmode="url" maxlength="300" placeholder="https://www.tiktok.com/@you/video/…" required>
+<p class="help" id="f-video-help">Copy the link from the Share button on your post.</p><p class="err" id="f-video-err" aria-live="polite"></p>
+</div>
+<div class="field" data-field="f-profile">
+<label class="lbl" for="f-profile">Your profile link <span class="hint">(the account where you posted)</span></label>
+<input class="inp" id="f-profile" name="entry.1929493535" type="url" aria-describedby="f-profile-err" inputmode="url" maxlength="300" placeholder="https://www.tiktok.com/@you" required>
+<p class="err" id="f-profile-err" aria-live="polite"></p>
+</div>
 </fieldset>
 
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
-<legend style="padding: 0; margin-bottom: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; color: #316CB2">03 · AGE AND RULES</legend>
-<fieldset class="group">
+<fieldset class="step">
+<legend class="step-title"><span class="num">3</span>Age and rules</legend>
+<fieldset class="group field" data-field="age" aria-describedby="age-err">
 <legend class="lbl">Age</legend>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<label class="opt"><input type="radio" name="entry.401487554" value="18 years old or older" required>18 years old or older</label>
-<label class="opt"><input type="radio" name="entry.401487554" value="Under 18, and I have my parent or guardian's permission">Under 18, and I have my parent or guardian’s permission</label>
+<div class="stack">
+<label class="opt"><input type="radio" name="entry.401487554" value="18 years old or older" required><span>18 years old or older</span></label>
+<label class="opt"><input type="radio" name="entry.401487554" value="Under 18, and I have my parent or guardian's permission"><span>Under 18, and I have my parent or guardian’s permission</span></label>
 </div>
+<p class="err" id="age-err" aria-live="polite"></p>
 </fieldset>
-<fieldset class="group">
-<legend class="lbl">Check all to confirm</legend>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<label class="opt"><input type="checkbox" name="entry.1428639338" value="My video is 30 to 90 seconds long and posted on a public account" required>My video is 30 to 90 seconds long and posted on a public account</label>
-<label class="opt"><input type="checkbox" name="entry.1428639338" value="I tagged Tutorials Dojo, used the audition hashtag, and wrote &quot;TD Ambassador&quot; in the caption" required>I tagged Tutorials Dojo, used the audition hashtag, and wrote "TD Ambassador" in the caption</label>
-<label class="opt"><input type="checkbox" name="entry.1428639338" value="I did not use copyrighted music, fake views, or bought engagement" required>I did not use copyrighted music, fake views, or bought engagement</label>
-<label class="opt"><input type="checkbox" name="entry.1428639338" value="My video has nothing offensive or misleading" required>My video has nothing offensive or misleading</label>
-<label class="opt"><input type="checkbox" name="entry.1428639338" value="I agree that TD may reshare my audition video" required>I agree that TD may reshare my audition video</label>
-<label class="opt"><input type="checkbox" name="entry.1428639338" value="I understand that posting an audition does not guarantee a spot, and TD&#x27;s decision is final" required>I understand that posting an audition does not guarantee a spot, and TD's decision is final</label>
+<fieldset class="group field" data-field="rules" aria-describedby="rules-err">
+<legend class="lbl lbl-row"><span>Check all to confirm</span><button type="button" class="link-btn" id="check-all">Check all</button></legend>
+<div class="stack">
+<label class="opt opt-check"><input type="checkbox" name="entry.1428639338" value="My video is 30 to 90 seconds long and posted on a public account" required><span class="box" aria-hidden="true"></span><span>My video is 30 to 90 seconds long and posted on a public account</span></label>
+<label class="opt opt-check"><input type="checkbox" name="entry.1428639338" value="I tagged Tutorials Dojo, used the audition hashtag, and wrote &quot;TD Ambassador&quot; in the caption" required><span class="box" aria-hidden="true"></span><span>I tagged Tutorials Dojo, used the audition hashtag, and wrote "TD Ambassador" in the caption</span></label>
+<label class="opt opt-check"><input type="checkbox" name="entry.1428639338" value="I did not use copyrighted music, fake views, or bought engagement" required><span class="box" aria-hidden="true"></span><span>I did not use copyrighted music, fake views, or bought engagement</span></label>
+<label class="opt opt-check"><input type="checkbox" name="entry.1428639338" value="My video has nothing offensive or misleading" required><span class="box" aria-hidden="true"></span><span>My video has nothing offensive or misleading</span></label>
+<label class="opt opt-check"><input type="checkbox" name="entry.1428639338" value="I agree that TD may reshare my audition video" required><span class="box" aria-hidden="true"></span><span>I agree that TD may reshare my audition video</span></label>
+<label class="opt opt-check"><input type="checkbox" name="entry.1428639338" value="I understand that posting an audition does not guarantee a spot, and TD&#x27;s decision is final" required><span class="box" aria-hidden="true"></span><span>I understand that posting an audition does not guarantee a spot, and TD's decision is final</span></label>
 </div>
+<p class="err" id="rules-err" aria-live="polite"></p>
 </fieldset>
 </fieldset>
 
-<div style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #CFDCF0; padding-top: 24px">
-<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5B6B85">By submitting, you agree that Tutorials Dojo will use these details only to review your audition and contact you about the TD Ambassadors program. Your answers are stored in Google Forms and seen only by the program team.</p>
-<p id="form-error" role="alert" hidden style="margin: 0; font-size: 14px; font-weight: 600; color: #B3261E"></p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<span style="font-size: 13px; color: #5B6B85">Results are announced on January 4.</span>
-<button class="btn btn-grad" id="submit-btn" type="submit">Submit audition</button>
+<div class="hp" aria-hidden="true"><label for="f-website">Leave this empty</label><input id="f-website" type="text" tabindex="-1" autocomplete="off"></div>
+
+<div class="submit-row">
+<p class="privacy">By submitting, you agree that Tutorials Dojo will use these details only to review your audition and contact you about the TD Ambassadors program. Your answers are stored in Google Forms and seen only by the program team.</p>
+<div class="submit-actions">
+<button type="button" class="link-btn" id="clear-form">Clear form</button>
+<button class="btn btn-grad" id="submit-btn" type="submit"><span class="spinner" aria-hidden="true"></span><span id="submit-label">Submit audition</span></button>
 </div>
 </div>
 </form>
 
-<div id="apply-done" class="card" hidden tabindex="-1" style="align-items: center; text-align: center">
-<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 999px; background: linear-gradient(101deg,#316CB2 23%,#C2441F 100%); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.04em; color: #0B2A5B">You’re in the running<span id="done-name"></span>!</h3>
-<p style="margin: 0; max-width: 480px; font-size: 16px">We got your audition. Keep your video public until results come out on January 4. Everyone who applies gets a message.</p>
+<div id="apply-done" class="card done" hidden tabindex="-1">
+<span class="done-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3>You’re in the running<span id="done-name"></span>!</h3>
+<p>We got your audition. Here’s what happens next:</p>
+<ol class="next">
+<li><strong>Until Dec 28</strong><span>Keep your video public and keep the tags.</span></li>
+<li><strong>Dec 28 – Jan 3</strong><span>The team reviews every audition.</span></li>
+<li><strong>Jan 4</strong><span>Everyone who applied gets a message, and the Founding 5 are announced.</span></li>
+</ol>
+<a class="btn btn-line" href="#top">Back to top</a>
+</div>
 </div>
 
 <iframe name="gform-sink" id="gform-sink" title="Form submission" hidden></iframe>
-<p style="margin: 0; font-size: 14px; color: #5B6B85">Having trouble? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7Q-8Pagl3X3TmLDIleE52iNYevr5FVXBVjjEwr9TLoqNuWw/viewform" target="_blank" rel="noopener">Use the Google Form instead</a>.</p>
+<p class="trouble">Something not working? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7Q-8Pagl3X3TmLDIleE52iNYevr5FVXBVjjEwr9TLoqNuWw/viewform" target="_blank" rel="noopener">Submit through the Google Form instead</a>. Your answers go to the same place.</p>
 </section>
 <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="display: block; width: 100%; height: 100px; margin-bottom: -2px"><path d="M0 70 C 240 10 480 10 720 55 C 960 100 1200 100 1440 45 L1440 120 L0 120 Z" fill="#7FA6DA"></path><path d="M0 95 C 260 40 520 40 760 80 C 1000 118 1220 110 1440 70 L1440 120 L0 120 Z" fill="#0B2A5B"></path></svg>
 <footer class="waves-dark" style="color: #FFFFFF">
