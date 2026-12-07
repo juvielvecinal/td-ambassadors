@@ -24,6 +24,19 @@ a{color:#316CB2}a:hover{color:#0B2A5B}
 .nav a{color:#0B2A5B;text-decoration:none}.nav a:hover{color:#C2441F}.nav a.btn-grad,.nav a.btn-grad:hover{color:#FFFFFF}
 </style>
 <style>
+.card{background:#FFFFFF;border:1px solid #CFDCF0;border-radius:18px;box-shadow:0 6px 24px rgba(11,42,91,.06);padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:32px}
+.card[hidden],[hidden]{display:none!important}
+.lbl{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:#0B2A5B;margin-bottom:8px;padding:0}
+.hint{font-family:'Open Sans',sans-serif;font-weight:500;color:#5B6B85}
+.inp{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1.5px solid #CFDCF0;border-radius:10px;font:inherit;font-size:16px;color:#0B2A5B;background:#FFFFFF}
+.inp:focus{outline:none;border-color:#316CB2;box-shadow:0 0 0 3px rgba(49,108,178,.18)}
+.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;border:1.5px solid #CFDCF0;border-radius:10px;background:#FFFFFF;cursor:pointer;font-size:15px;line-height:1.45;color:#0B2A5B}
+.opt:hover{border-color:#316CB2}.opt:has(input:checked){border-color:#C2441F;background:#FFF6F2}
+.opt input{width:18px;height:18px;accent-color:#C2441F;margin:0;flex:none}
+.group{border:0;margin:0;padding:0;min-width:0}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.grid-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+button.btn{border:0;cursor:pointer}button.btn:disabled{opacity:.6;cursor:wait}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:110px}
 @media (max-width:720px){.nav a:not(.btn){display:none}}
@@ -171,12 +184,78 @@ section[id]{scroll-margin-top:110px}
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid #CFDCF0; padding-bottom: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em"><span style="color: #316CB2">06</span><span style="color: #0B2A5B">APPLY</span></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
 <h2 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(38px, 5vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -0.045em; color: #0B2A5B">Submit your <span style="color: #C2441F">audition</span></h2>
-<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6">Post your video first, then fill this in. Your answers go straight to the TD Ambassadors team through Google Forms.</p>
+<p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6">Post your video first, then fill this in. It takes about 3 minutes.</p>
 </div>
-<div style="background: #FFFFFF; border: 1px solid #CFDCF0; border-radius: 18px; box-shadow: 0 6px 24px rgba(11,42,91,0.06); overflow: hidden">
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc4t1o-KGMds-rgTZquAIbcFycgAq01k0uQVfhBTGKiC_bItw/viewform?embedded=true" title="TD Ambassadors audition form" loading="lazy" style="display: block; width: 100%; height: 1900px; border: 0">Loading the form…</iframe>
+
+<form id="audition-form" class="card" action="https://docs.google.com/forms/d/e/1FAIpQLSd7Q-8Pagl3X3TmLDIleE52iNYevr5FVXBVjjEwr9TLoqNuWw/formResponse" method="POST" target="gform-sink">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="padding: 0; margin-bottom: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; color: #316CB2">01 · ABOUT YOU</legend>
+<div><label class="lbl" for="f-name">Full name</label><input class="inp" id="f-name" name="entry.70167174" type="text" autocomplete="name" required></div>
+<div class="row2">
+<div><label class="lbl" for="f-email">Email address</label><input class="inp" id="f-email" name="entry.630906589" type="email" autocomplete="email" required></div>
+<div><label class="lbl" for="f-phone">Contact number</label><input class="inp" id="f-phone" name="entry.1243040227" type="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required></div>
 </div>
-<p style="margin: 0; font-size: 15px">Form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSc4t1o-KGMds-rgTZquAIbcFycgAq01k0uQVfhBTGKiC_bItw/viewform" target="_blank" rel="noopener">Open the audition form in a new tab</a>.</p>
+<div><label class="lbl" for="f-topic">What certification or topic are you currently studying?</label><input class="inp" id="f-topic" name="entry.335856034" type="text" placeholder="e.g. AWS Cloud Practitioner" required></div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="padding: 0; margin-bottom: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; color: #316CB2">02 · YOUR AUDITION</legend>
+<div><label class="lbl" for="f-profile">Social media profile link <span class="hint">(the account where you posted)</span></label><input class="inp" id="f-profile" name="entry.1929493535" type="url" placeholder="https://" required></div>
+<fieldset class="group">
+<legend class="lbl">Where did you post your audition?</legend>
+<div class="grid-opts">
+<label class="opt"><input type="radio" name="entry.534403887" value="Facebook" required>Facebook</label>
+<label class="opt"><input type="radio" name="entry.534403887" value="TikTok">TikTok</label>
+<label class="opt"><input type="radio" name="entry.534403887" value="Instagram">Instagram</label>
+<label class="opt"><input type="radio" name="entry.534403887" value="LinkedIn">LinkedIn</label>
+<label class="opt"><input type="radio" name="entry.534403887" value="YouTube">YouTube</label>
+<label class="opt"><input type="radio" name="entry.534403887" value="__other_option__" id="plat-other">Other</label>
+</div>
+<div id="plat-other-wrap" hidden style="margin-top: 10px"><label class="lbl" for="f-plat-other">Which platform?</label><input class="inp" id="f-plat-other" name="entry.534403887.other_option_response" type="text"></div>
+</fieldset>
+<div><label class="lbl" for="f-video">Link to your audition video</label><input class="inp" id="f-video" name="entry.1781852807" type="url" placeholder="https://" required></div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="padding: 0; margin-bottom: 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.08em; color: #316CB2">03 · AGE AND RULES</legend>
+<fieldset class="group">
+<legend class="lbl">Age</legend>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label class="opt"><input type="radio" name="entry.401487554" value="18 years old or older" required>18 years old or older</label>
+<label class="opt"><input type="radio" name="entry.401487554" value="Under 18, and I have my parent or guardian's permission">Under 18, and I have my parent or guardian’s permission</label>
+</div>
+</fieldset>
+<fieldset class="group">
+<legend class="lbl">Check all to confirm</legend>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label class="opt"><input type="checkbox" name="entry.1428639338" value="My video is 30 to 90 seconds long and posted on a public account" required>My video is 30 to 90 seconds long and posted on a public account</label>
+<label class="opt"><input type="checkbox" name="entry.1428639338" value="I tagged Tutorials Dojo, used the audition hashtag, and wrote &quot;TD Ambassador&quot; in the caption" required>I tagged Tutorials Dojo, used the audition hashtag, and wrote "TD Ambassador" in the caption</label>
+<label class="opt"><input type="checkbox" name="entry.1428639338" value="I did not use copyrighted music, fake views, or bought engagement" required>I did not use copyrighted music, fake views, or bought engagement</label>
+<label class="opt"><input type="checkbox" name="entry.1428639338" value="My video has nothing offensive or misleading" required>My video has nothing offensive or misleading</label>
+<label class="opt"><input type="checkbox" name="entry.1428639338" value="I agree that TD may reshare my audition video" required>I agree that TD may reshare my audition video</label>
+<label class="opt"><input type="checkbox" name="entry.1428639338" value="I understand that posting an audition does not guarantee a spot, and TD&#x27;s decision is final" required>I understand that posting an audition does not guarantee a spot, and TD's decision is final</label>
+</div>
+</fieldset>
+</fieldset>
+
+<div style="display: flex; flex-direction: column; gap: 16px; border-top: 1px solid #CFDCF0; padding-top: 24px">
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5B6B85">By submitting, you agree that Tutorials Dojo will use these details only to review your audition and contact you about the TD Ambassadors program. Your answers are stored in Google Forms and seen only by the program team.</p>
+<p id="form-error" role="alert" hidden style="margin: 0; font-size: 14px; font-weight: 600; color: #B3261E"></p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<span style="font-size: 13px; color: #5B6B85">Results are announced on January 4.</span>
+<button class="btn btn-grad" id="submit-btn" type="submit">Submit audition</button>
+</div>
+</div>
+</form>
+
+<div id="apply-done" class="card" hidden tabindex="-1" style="align-items: center; text-align: center">
+<span aria-hidden="true" style="width: 64px; height: 64px; border-radius: 999px; background: linear-gradient(101deg,#316CB2 23%,#C2441F 100%); display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 style="margin: 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.04em; color: #0B2A5B">You’re in the running<span id="done-name"></span>!</h3>
+<p style="margin: 0; max-width: 480px; font-size: 16px">We got your audition. Keep your video public until results come out on January 4. Everyone who applies gets a message.</p>
+</div>
+
+<iframe name="gform-sink" id="gform-sink" title="Form submission" hidden></iframe>
+<p style="margin: 0; font-size: 14px; color: #5B6B85">Having trouble? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7Q-8Pagl3X3TmLDIleE52iNYevr5FVXBVjjEwr9TLoqNuWw/viewform" target="_blank" rel="noopener">Use the Google Form instead</a>.</p>
 </section>
 <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="display: block; width: 100%; height: 100px; margin-bottom: -2px"><path d="M0 70 C 240 10 480 10 720 55 C 960 100 1200 100 1440 45 L1440 120 L0 120 Z" fill="#7FA6DA"></path><path d="M0 95 C 260 40 520 40 760 80 C 1000 118 1220 110 1440 70 L1440 120 L0 120 Z" fill="#0B2A5B"></path></svg>
 <footer class="waves-dark" style="color: #FFFFFF">
@@ -193,5 +272,6 @@ section[id]{scroll-margin-top:110px}
 </footer>
 
 </div>
+<script src="/form.js" defer></script>
 </body>
 </html>
